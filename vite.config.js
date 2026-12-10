@@ -7,7 +7,9 @@ export default defineConfig({
     plugins: [
         laravel([
             'resources/css/app.css',
+            'resources/css/piketwoi.css',
             'resources/js/app.js',
+            'resources/js/piketwoi.js',
         ]),
         tailwindcss(),
     ],
