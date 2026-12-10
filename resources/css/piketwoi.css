@@ -1,0 +1,598 @@
+
+/* ========================================
+   PIKETWOI! MAIN STYLESHEET
+======================================== */
+
+:root {
+    --blue: #1447E6;
+    --yellow: #FBBF24;
+    --ink: #172033;
+    --muted: #64748B;
+    --line: #CBD5E1;
+    --paper: #F8FAFC;
+}
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+}
+
+body {
+    margin: 0;
+    background: transparent;
+    color: var(--ink);
+}
+
+.page-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(20, 71, 230, 0.08), transparent 28%),
+        radial-gradient(circle at 90% 30%, rgba(251, 191, 36, 0.12), transparent 25%),
+        var(--paper);
+}
+
+/* ========================================
+   SPLASH SCREEN
+======================================== */
+
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--blue);
+    transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
+}
+
+#splash-screen.hide {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.splash-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.splash-logo-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.splash-title {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -4px;
+}
+
+.splash-title span {
+    display: inline-block;
+    animation: splashLetter 0.6s ease both;
+}
+
+.splash-title span:nth-child(2) { animation-delay: 0.05s; }
+.splash-title span:nth-child(3) { animation-delay: 0.1s; }
+.splash-title span:nth-child(4) { animation-delay: 0.15s; }
+.splash-title span:nth-child(5) { animation-delay: 0.2s; }
+.splash-title span:nth-child(6) { animation-delay: 0.25s; }
+.splash-title span:nth-child(7) { animation-delay: 0.3s; }
+.splash-title span:nth-child(8) { animation-delay: 0.35s; }
+.splash-title span:nth-child(9) { animation-delay: 0.4s; }
+
+.splash-title .splash-mark {
+    color: var(--yellow);
+    text-shadow: 0 0 25px rgba(251, 191, 36, 0.6);
+}
+
+.splash-subtitle {
+    margin-top: 15px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s ease 0.5s both;
+}
+
+.splash-decoration {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: circlePulse 5s ease-in-out infinite;
+}
+
+.splash-decoration.one {
+    width: 350px;
+    height: 350px;
+}
+
+.splash-decoration.two {
+    width: 520px;
+    height: 520px;
+    animation-delay: 1s;
+}
+
+/* ========================================
+   SAPU MENYAPU TULISAN
+======================================== */
+
+.flying-broom {
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: -90px;
+    font-size: clamp(55px, 9vw, 85px);
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    animation: broomSweepText 2.8s ease-in-out 0.7s forwards;
+}
+
+@keyframes broomSweepText {
+    0% {
+        left: -90px;
+        top: 65%;
+        opacity: 0;
+        transform: translateY(-50%) rotate(-25deg);
+    }
+    12% { opacity: 1; }
+    25% {
+        top: 45%;
+        transform: translateY(-50%) rotate(10deg);
+    }
+    45% {
+        top: 55%;
+        transform: translateY(-50%) rotate(-12deg);
+    }
+    65% {
+        top: 45%;
+        transform: translateY(-50%) rotate(10deg);
+    }
+    85% {
+        top: 50%;
+        opacity: 1;
+        transform: translateY(-50%) rotate(-8deg);
+    }
+    100% {
+        left: calc(100% + 90px);
+        top: 50%;
+        opacity: 0;
+        transform: translateY(-50%) rotate(20deg);
+    }
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.public-navbar {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero-panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px;
+    background: var(--blue);
+    color: #FFFFFF;
+    box-shadow: 0 25px 60px rgba(20, 71, 230, 0.2);
+}
+
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   TEXT
+======================================== */
+
+.text-main {
+    color: var(--ink);
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+/* ========================================
+   GLASS PANEL
+======================================== */
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(203, 213, 225, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* ========================================
+   SCHEDULE CARD
+======================================== */
+
+.schedule-card {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    align-self: start !important;
+    width: 100%;
+    min-width: 0;
+    min-height: 190px;
+    height: fit-content;
+    padding: 20px;
+    box-sizing: border-box;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 1px solid #DBE5F5;
+    border-top: 6px solid var(--blue);
+    border-radius: 26px;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+    box-shadow:
+        0 12px 20px rgba(15, 23, 42, 0.08),
+        0 25px 40px rgba(20, 71, 230, 0.10);
+    transition:
+        transform 0.15s ease-out,
+        box-shadow 0.3s ease,
+        border-radius 0.3s ease;
+    will-change: transform;
+    animation: bentoEnter 0.65s ease both;
+}
+
+/* Spotlight */
+
+.schedule-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.65),
+        transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.schedule-card:hover::before {
+    opacity: 1;
+}
+
+.schedule-card:hover {
+    box-shadow:
+        0 35px 60px rgba(20, 71, 230, 0.25),
+        0 15px 30px rgba(15, 23, 42, 0.15);
+}
+
+/* Isi card 3D */
+
+.schedule-card > .relative.z-10 {
+    position: relative;
+    transform: translateZ(25px);
+}
+
+/* Dekorasi card tidak ikut menambah tinggi */
+
+.schedule-card > .pointer-events-none {
+    position: absolute !important;
+    transform: none !important;
+    pointer-events: none;
+}
+
+/* ========================================
+   TODAY CARD
+======================================== */
+
+.schedule-card.today-card {
+    display: block !important;
+    align-self: start !important;
+    width: 100%;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 20px;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    color: var(--ink);
+    background: #FFFFFF;
+    border: 2px solid #A5B9FF;
+    border-top: 6px solid var(--yellow);
+    border-radius: 26px;
+}
+
+.today-card > div.relative.z-10:first-child {
+    margin-bottom: 16px;
+}
+
+.today-card > div.relative.z-10:last-child {
+    margin-top: 0;
+}
+
+.today-card h4.text-white {
+    color: var(--ink) !important;
+}
+
+.today-card p.text-blue-100 {
+    color: var(--muted) !important;
+}
+
+.today-card p.text-amber-300 {
+    color: #92400E !important;
+}
+
+/* ========================================
+   MEMBER ROW
+======================================== */
+
+.schedule-card .member-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background: #F8FAFC;
+    transform: translateZ(40px);
+    box-shadow: 0 6px 12px rgba(15, 23, 42, 0.08);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.schedule-card .member-row:last-child {
+    margin-bottom: 0;
+}
+
+.schedule-card .member-row:hover {
+    transform: translateZ(65px) scale(1.025);
+    background: #EFF6FF;
+    box-shadow: 0 15px 25px rgba(20, 71, 230, 0.18);
+}
+
+.today-card .member-row {
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+}
+
+.today-card .member-row:hover {
+    background: #E8EFFB;
+}
+
+.today-card .member-row > div > span:first-child {
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.today-card .member-row > div > span:last-child {
+    color: var(--ink);
+}
+
+.today-card .member-row > span.bg-blue-500 {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+/* ========================================
+   LEGEND
+======================================== */
+
+.legend-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes splashLetter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotate(8deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes circlePulse {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes bentoEnter {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .hero-panel {
+        border-radius: 24px;
+    }
+
+    .splash-decoration.one {
+        width: 220px;
+        height: 220px;
+    }
+
+    .splash-decoration.two {
+        width: 320px;
+        height: 320px;
+    }
+
+    .schedule-card,
+    .schedule-card.today-card {
+        padding: 16px;
+        min-height: 0;
+        height: fit-content !important;
+    }
+
+    .schedule-card > .relative.z-10,
+    .schedule-card .member-row {
+        transform: none;
+    }
+
+    .member-row {
+        padding: 10px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .schedule-card,
+    .schedule-card .member-row {
+        transform: none !important;
+    }
+}
+
+/* ========================================
+   MOBILE SCHEDULE EMPHASIS
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Jarak antarcard */
+    .schedule-card {
+        padding: 20px !important;
+        border-radius: 24px;
+        min-height: 0;
+    }
+
+    /* Card hari ini lebih menonjol */
+    .schedule-card.today-card {
+        padding: 22px !important;
+        border: 2px solid var(--blue);
+        border-top: 7px solid var(--yellow);
+        border-radius: 26px;
+        box-shadow:
+            0 12px 0 rgba(20, 71, 230, 0.08),
+            0 20px 35px rgba(20, 71, 230, 0.16);
+    }
+
+    /* Judul hari */
+    .today-card h4 {
+        font-size: 20px !important;
+        font-weight: 900 !important;
+    }
+
+    /* Keterangan hari */
+    .today-card p {
+        font-size: 13px;
+    }
+
+    /* Baris anggota */
+    .today-card .member-row {
+        min-height: 68px;
+        padding: 14px !important;
+        border-radius: 17px;
+        background: #F1F5F9;
+        box-shadow: 0 5px 12px rgba(15, 23, 42, 0.07);
+    }
+
+    /* Nama petugas */
+    .today-card .member-row > div > span:last-child {
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    /* Badge penempatan */
+    .today-card .member-row > span {
+        font-size: 12px;
+        font-weight: 800;
+        padding: 7px 11px;
+        border-radius: 10px;
+    }
+
+    /* Card hari lainnya */
+    .schedule-card:not(.today-card) {
+        border-radius: 22px;
+        background: #FFFFFF;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .schedule-card:not(.today-card) .member-row {
+        min-height: 60px;
+    }
+}
