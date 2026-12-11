@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#1447E6">
     <title>PiketWoi!</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/piketwoi-logo.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.png') }}">
 
     @vite([
         'resources/css/app.css',
