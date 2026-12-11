@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#1447E6">
     <title>PiketWoi!</title>
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/piketwoi-logo.svg') }}">
+
     @vite([
         'resources/css/app.css',
         'resources/css/piketwoi.css',
@@ -42,12 +44,25 @@
     <!-- Navbar -->
     <nav class="public-navbar relative z-20 border-b border-white/20 bg-blue-700/95 shadow-md backdrop-blur-xl">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-            <div>
-                <h1 class="text-2xl font-black text-white">
-                    PiketWoi<span class="text-amber-400">!</span>
-                </h1>
-                <p class="text-xs text-blue-200">Jadwal Piket</p>
-            </div>
+
+            <a href="/" class="flex items-center gap-3">
+                <img
+                    src="{{ asset('images/piketwoi-logo.svg') }}"
+                    alt="Logo PiketWoi!"
+                    class="h-11 w-11 object-contain"
+                >
+
+                <div>
+                    <h1 class="text-2xl font-black text-white">
+                        PiketWoi<span class="text-amber-400">!</span>
+                    </h1>
+
+                    <p class="text-xs text-blue-200">
+                        Sistem Jadwal Piket
+                    </p>
+                </div>
+            </a>
+
         </div>
     </nav>
 
@@ -332,15 +347,27 @@
         </section>
 
         <!-- FOOTER -->
-        <footer class="mt-14 border-t border-slate-300/40 py-7 text-center">
+        <footer class="mt-14 border-t border-slate-300/40 py-7">
 
-            <p class="text-lg font-black text-blue-700">
-                PiketWoi<span class="text-amber-400">!</span>
-            </p>
+            <div class="flex flex-col items-center justify-center">
 
-            <p class="mt-2 text-xs text-muted">
-                © {{ date('Y') }} Sistem Jadwal Piket
-            </p>
+                <a href="/" class="flex items-center gap-3">
+                    <img
+                        src="{{ asset('images/piketwoi-logo.svg') }}"
+                        alt="Logo PiketWoi!"
+                        class="h-10 w-10 object-contain"
+                    >
+
+                    <p class="text-lg font-black text-blue-700">
+                        PiketWoi<span class="text-amber-400">!</span>
+                    </p>
+                </a>
+
+                <p class="mt-3 text-xs text-muted">
+                    © {{ date('Y') }} Sistem Jadwal Piket
+                </p>
+
+            </div>
 
         </footer>
 
