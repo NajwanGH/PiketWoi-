@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#1447E6">
     <title>PiketWoi!</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/Logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/Logo.png') }}">
 
     @vite([
         'resources/css/app.css',
@@ -47,7 +47,7 @@
 
             <a href="/" class="flex items-center gap-3">
                 <img
-                    src="{{ asset('images/Logo.svg') }}"
+                    src="{{ asset('images/Logo.png') }}"
                     alt="Logo PiketWoi!"
                     class="h-11 w-11 object-contain"
                 >
@@ -353,7 +353,7 @@
 
                 <a href="/" class="flex items-center gap-3">
                     <img
-                        src="{{ asset('images/Logo.svg') }}"
+                        src="{{ asset('images/Logo.png') }}"
                         alt="Logo PiketWoi!"
                         class="h-10 w-10 object-contain"
                     >
