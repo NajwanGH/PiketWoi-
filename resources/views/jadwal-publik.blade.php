@@ -13,37 +13,34 @@
         'resources/js/app.js',
         'resources/js/piketwoi.js'
     ])
-
 </head>
 
 <body>
 
     <div class="page-background"></div>
 
-    
-<!-- Splash Screen -->
-<div id="splash-screen">
+    <!-- Splash Screen -->
+    <div id="splash-screen">
 
-    <div class="splash-decoration one"></div>
-    <div class="splash-decoration two"></div>
+        <div class="splash-decoration one"></div>
+        <div class="splash-decoration two"></div>
 
-    <div class="splash-content">
+        <div class="splash-content">
 
-        <div class="splash-logo-wrap">
-            <h1 class="splash-title">
-                <span>P</span><span>i</span><span>k</span>
-                <span>e</span><span>t</span><span>W</span>
-                <span>o</span><span>i</span><span class="splash-mark">!</span>
-            </h1>
+            <div class="splash-logo-wrap">
+                <h1 class="splash-title">
+                    <span>P</span><span>i</span><span>k</span>
+                    <span>e</span><span>t</span><span>W</span>
+                    <span>o</span><span>i</span><span class="splash-mark">!</span>
+                </h1>
 
-            <div class="flying-broom">🧹</div>
+                <div class="flying-broom">🧹</div>
+            </div>
+
+            <p class="splash-subtitle">SISTEM JADWAL PIKET</p>
+
         </div>
-
-        <p class="splash-subtitle">SISTEM JADWAL PIKET</p>
-
     </div>
-</div>
-
 
     <!-- Navbar -->
     <nav class="public-navbar relative z-20 border-b border-white/20 bg-blue-700/95 shadow-md backdrop-blur-xl">
@@ -53,65 +50,21 @@
                 <h1 class="text-2xl font-black text-white">
                     PiketWoi<span class="text-amber-400">!</span>
                 </h1>
+
                 <p class="text-xs text-blue-200">Jadwal Piket</p>
             </div>
+
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="mx-auto max-w-6xl px-5 pt-7">
-
-        <div class="hero-panel relative overflow-hidden rounded-[28px] p-7 text-white md:p-12">
-
-            <div class="hero-orb -right-12 -top-20 h-72 w-72"></div>
-            <div class="hero-orb -bottom-28 right-1/4 h-60 w-60"></div>
-            <div class="hero-orb -left-16 top-10 h-40 w-40"></div>
-
-            <div class="relative z-10 max-w-xl">
-
-                <span class="inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-black text-blue-950">
-                    SISTEM JADWAL PIKET
-                </span>
-
-                <h2 class="mt-5 text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight">
-                    Siapa yang bertugas hari ini?
-                </h2>
-
-                <p class="mt-4 max-w-md text-sm leading-relaxed text-blue-100 md:text-base">
-                    Pantau jadwal piket mingguan dengan mudah.
-                    Semua petugas tercatat dalam satu tempat.
-                </p>
-
-                <div class="mt-8 flex flex-wrap gap-3">
-
-                    <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
-                        <p class="text-xs text-blue-200">TANGGAL</p>
-                        <p id="tanggal" class="mt-1 font-bold"></p>
-                    </div>
-
-                    <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
-                        <p class="text-xs text-blue-200">WAKTU</p>
-                        <p id="jam" class="mt-1 font-bold"></p>
-                    </div>
-
-                </div>
-
-                <p class="mt-8 text-xs font-semibold tracking-wide text-blue-200">
-                    SCROLL UNTUK MELIHAT JADWAL ↓
-                </p>
-
-            </div>
-        </div>
-    </section>
+    @php
+        $hariSekarang = now()->locale('id')->translatedFormat('l');
+    @endphp
 
     <main class="mx-auto max-w-6xl px-5 pb-12">
 
-        @php
-            $hariSekarang = now()->locale('id')->translatedFormat('l');
-        @endphp
-
-        <!-- Jadwal -->
-        <section class="mt-12">
+        <!-- Jadwal Piket -->
+        <section class="mt-7">
 
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
 
@@ -150,10 +103,11 @@
 
             </div>
 
-            <!-- Bento Grid -->
+            <!-- Grid Jadwal -->
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
                 @foreach ($hariList as $index => $hari)
+
                     @php
                         $aktif = strtolower($hariSekarang) === strtolower($hari);
                         $petugas = $jadwals->get($hari, collect());
@@ -166,13 +120,15 @@
 
                         @if ($aktif)
                             <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-white/10 bg-white/5"></div>
+
                             <div class="pointer-events-none absolute -bottom-20 -left-12 h-40 w-40 rounded-full bg-white/5"></div>
                         @endif
 
-                        <!-- Header -->
+                        <!-- Header Jadwal -->
                         <div class="relative z-10 mb-6 flex items-center justify-between">
 
                             <div>
+
                                 @if ($aktif)
                                     <p class="mb-2 text-[10px] font-black tracking-[.2em] text-amber-300">
                                         PETUGAS HARI INI
@@ -186,6 +142,7 @@
                                 <p class="mt-1 text-xs {{ $aktif ? 'text-blue-100' : 'text-muted' }}">
                                     {{ $petugas->count() }} petugas bertugas
                                 </p>
+
                             </div>
 
                             @if ($aktif)
@@ -200,7 +157,7 @@
 
                         </div>
 
-                        <!-- Anggota -->
+                        <!-- Daftar Anggota -->
                         <div class="relative z-10 space-y-3">
 
                             @forelse ($petugas as $urutan => $jadwal)
@@ -224,19 +181,23 @@
                                     </div>
 
                                     @if ($jadwal->penempatan === 'Luar')
+
                                         <span class="shrink-0 rounded-full px-3 py-2 text-[11px] font-black
                                             {{ $aktif
                                                 ? 'bg-blue-500 text-white'
                                                 : 'bg-blue-100 text-blue-700' }}">
                                             Luar
                                         </span>
+
                                     @else
+
                                         <span class="shrink-0 rounded-full px-3 py-2 text-[11px] font-black
                                             {{ $aktif
                                                 ? 'bg-amber-400 text-blue-950'
                                                 : 'bg-amber-100 text-amber-700' }}">
                                             Dalam
                                         </span>
+
                                     @endif
 
                                 </div>
@@ -245,6 +206,7 @@
 
                                 <div class="rounded-xl border border-dashed border-slate-300/50 p-5 text-center">
                                     <p class="text-2xl">📋</p>
+
                                     <p class="mt-2 text-sm font-semibold text-muted">
                                         Belum ada petugas.
                                     </p>
@@ -255,9 +217,59 @@
                         </div>
 
                     </div>
+
                 @endforeach
 
             </div>
+
+        </section>
+
+        <!-- Hero -->
+        <section class="mt-12">
+
+            <div class="hero-panel relative overflow-hidden rounded-[28px] p-7 text-white md:p-12">
+
+                <div class="hero-orb -right-12 -top-20 h-72 w-72"></div>
+                <div class="hero-orb -bottom-28 right-1/4 h-60 w-60"></div>
+                <div class="hero-orb -left-16 top-10 h-40 w-40"></div>
+
+                <div class="relative z-10 max-w-xl">
+
+                    <span class="inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-black text-blue-950">
+                        SISTEM JADWAL PIKET
+                    </span>
+
+                    <h2 class="mt-5 text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight">
+                        Siapa yang bertugas hari ini?
+                    </h2>
+
+                    <p class="mt-4 max-w-md text-sm leading-relaxed text-blue-100 md:text-base">
+                        Pantau jadwal piket mingguan dengan mudah.
+                        Semua petugas tercatat dalam satu tempat.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+
+                        <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
+                            <p class="text-xs text-blue-200">TANGGAL</p>
+                            <p id="tanggal" class="mt-1 font-bold"></p>
+                        </div>
+
+                        <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
+                            <p class="text-xs text-blue-200">WAKTU</p>
+                            <p id="jam" class="mt-1 font-bold"></p>
+                        </div>
+
+                    </div>
+
+                    <p class="mt-8 text-xs font-semibold tracking-wide text-blue-200">
+                        SCROLL UNTUK MELIHAT INFORMASI ↓
+                    </p>
+
+                </div>
+
+            </div>
+
         </section>
 
         <!-- Footer -->
