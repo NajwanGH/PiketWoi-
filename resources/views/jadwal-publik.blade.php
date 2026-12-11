@@ -47,7 +47,7 @@
 
             <a href="/" class="flex items-center gap-3">
                 <img
-                    src="{{ asset('images/piketwoi-logo.svg') }}"
+                    src="{{ asset('images/Logo.svg') }}"
                     alt="Logo PiketWoi!"
                     class="h-11 w-11 object-contain"
                 >
@@ -353,7 +353,7 @@
 
                 <a href="/" class="flex items-center gap-3">
                     <img
-                        src="{{ asset('images/piketwoi-logo.svg') }}"
+                        src="{{ asset('images/Logo.svg') }}"
                         alt="Logo PiketWoi!"
                         class="h-10 w-10 object-contain"
                     >
