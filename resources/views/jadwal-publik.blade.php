@@ -63,8 +63,56 @@
 
     <main class="mx-auto max-w-6xl px-5 pb-12">
 
-        <!-- Jadwal Piket -->
+        <!-- Hero -->
         <section class="mt-7">
+
+            <div class="hero-panel relative overflow-hidden rounded-[28px] p-7 text-white md:p-12">
+
+                <div class="hero-orb -right-12 -top-20 h-72 w-72"></div>
+                <div class="hero-orb -bottom-28 right-1/4 h-60 w-60"></div>
+                <div class="hero-orb -left-16 top-10 h-40 w-40"></div>
+
+                <div class="relative z-10 max-w-xl">
+
+                    <span class="inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-black text-blue-950">
+                        SISTEM JADWAL PIKET
+                    </span>
+
+                    <h2 class="mt-5 text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight">
+                        Siapa yang bertugas hari ini?
+                    </h2>
+
+                    <p class="mt-4 max-w-md text-sm leading-relaxed text-blue-100 md:text-base">
+                        Pantau jadwal piket mingguan dengan mudah.
+                        Semua petugas tercatat dalam satu tempat.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+
+                        <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
+                            <p class="text-xs text-blue-200">TANGGAL</p>
+                            <p id="tanggal" class="mt-1 font-bold"></p>
+                        </div>
+
+                        <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
+                            <p class="text-xs text-blue-200">WAKTU</p>
+                            <p id="jam" class="mt-1 font-bold"></p>
+                        </div>
+
+                    </div>
+
+                    <p class="mt-8 text-xs font-semibold tracking-wide text-blue-200">
+                        SCROLL UNTUK MELIHAT JADWAL ↓
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Jadwal Piket -->
+        <section class="mt-12">
 
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
 
@@ -219,54 +267,6 @@
                     </div>
 
                 @endforeach
-
-            </div>
-
-        </section>
-
-        <!-- Hero -->
-        <section class="mt-12">
-
-            <div class="hero-panel relative overflow-hidden rounded-[28px] p-7 text-white md:p-12">
-
-                <div class="hero-orb -right-12 -top-20 h-72 w-72"></div>
-                <div class="hero-orb -bottom-28 right-1/4 h-60 w-60"></div>
-                <div class="hero-orb -left-16 top-10 h-40 w-40"></div>
-
-                <div class="relative z-10 max-w-xl">
-
-                    <span class="inline-block rounded-full bg-amber-400 px-3 py-1 text-xs font-black text-blue-950">
-                        SISTEM JADWAL PIKET
-                    </span>
-
-                    <h2 class="mt-5 text-[clamp(2rem,4vw,3.4rem)] font-black leading-tight">
-                        Siapa yang bertugas hari ini?
-                    </h2>
-
-                    <p class="mt-4 max-w-md text-sm leading-relaxed text-blue-100 md:text-base">
-                        Pantau jadwal piket mingguan dengan mudah.
-                        Semua petugas tercatat dalam satu tempat.
-                    </p>
-
-                    <div class="mt-8 flex flex-wrap gap-3">
-
-                        <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
-                            <p class="text-xs text-blue-200">TANGGAL</p>
-                            <p id="tanggal" class="mt-1 font-bold"></p>
-                        </div>
-
-                        <div class="rounded-xl border border-white/10 bg-white/15 px-4 py-3 backdrop-blur-md">
-                            <p class="text-xs text-blue-200">WAKTU</p>
-                            <p id="jam" class="mt-1 font-bold"></p>
-                        </div>
-
-                    </div>
-
-                    <p class="mt-8 text-xs font-semibold tracking-wide text-blue-200">
-                        SCROLL UNTUK MELIHAT INFORMASI ↓
-                    </p>
-
-                </div>
 
             </div>
 
