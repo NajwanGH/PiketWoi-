@@ -53,6 +53,14 @@
 
     @php
         $hariSekarang = now()->locale('id')->translatedFormat('l');
+
+        $hariAktif = collect($hariList)->first(function ($hari) use ($hariSekarang) {
+            return strtolower($hari) === strtolower($hariSekarang);
+        });
+
+        $petugasHariIni = $hariAktif
+            ? $jadwals->get($hariAktif, collect())
+            : collect();
     @endphp
 
     <main class="mx-auto max-w-6xl px-5 pb-12">
@@ -102,7 +110,101 @@
             </div>
         </section>
 
-        <!-- JADWAL PIKET -->
+        <!-- JADWAL HARI INI -->
+        @if ($hariAktif)
+            <section class="mt-10">
+
+                <div class="mb-4">
+                    <p class="text-sm font-bold tracking-widest text-blue-600">
+                        JADWAL TERJADWAL
+                    </p>
+
+                    <h3 class="mt-1 text-2xl font-black text-main">
+                        Petugas Hari Ini
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1">
+                    <div class="schedule-card today-card">
+
+                        <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-white/10 bg-white/5"></div>
+
+                        <div class="pointer-events-none absolute -bottom-20 -left-12 h-40 w-40 rounded-full bg-white/5"></div>
+
+                        <!-- Header -->
+                        <div class="relative z-10 mb-6 flex items-center justify-between">
+
+                            <div>
+                                <p class="mb-2 text-[10px] font-black tracking-[.2em] text-amber-300">
+                                    PETUGAS HARI INI
+                                </p>
+
+                                <h4 class="text-2xl font-black text-white">
+                                    {{ $hariAktif }}
+                                </h4>
+
+                                <p class="mt-1 text-xs text-blue-100">
+                                    {{ $petugasHariIni->count() }} petugas bertugas
+                                </p>
+                            </div>
+
+                            <span class="rounded-full bg-amber-400 px-3 py-2 text-[10px] font-black text-blue-950 shadow-lg">
+                                HARI INI
+                            </span>
+
+                        </div>
+
+                        <!-- Anggota -->
+                        <div class="relative z-10 space-y-3">
+
+                            @forelse ($petugasHariIni as $urutan => $jadwal)
+
+                                <div class="member-row">
+
+                                    <div class="flex min-w-0 items-center gap-3">
+
+                                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-sm font-black text-blue-950">
+                                            {{ $urutan + 1 }}
+                                        </span>
+
+                                        <span class="truncate text-sm font-bold text-white">
+                                            {{ $jadwal->anggota->nama }}
+                                        </span>
+
+                                    </div>
+
+                                    @if ($jadwal->penempatan === 'Luar')
+                                        <span class="shrink-0 rounded-full bg-blue-500 px-3 py-2 text-[11px] font-black text-white">
+                                            Luar
+                                        </span>
+                                    @else
+                                        <span class="shrink-0 rounded-full bg-amber-400 px-3 py-2 text-[11px] font-black text-blue-950">
+                                            Dalam
+                                        </span>
+                                    @endif
+
+                                </div>
+
+                            @empty
+
+                                <div class="rounded-xl border border-dashed border-slate-300 p-5 text-center">
+                                    <p class="text-2xl">📋</p>
+                                    <p class="mt-2 text-sm font-semibold text-muted">
+                                        Belum ada petugas hari ini.
+                                    </p>
+                                </div>
+
+                            @endforelse
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+        @endif
+
+        <!-- JADWAL MINGGUAN -->
         <section class="mt-12">
 
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -142,57 +244,38 @@
 
             </div>
 
-            <!-- Grid Jadwal -->
+            <!-- Grid Jadwal Mingguan -->
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
                 @foreach ($hariList as $index => $hari)
 
+                    @continue(strtolower($hari) === strtolower($hariSekarang))
+
                     @php
-                        $aktif = strtolower($hariSekarang) === strtolower($hari);
                         $petugas = $jadwals->get($hari, collect());
                     @endphp
 
                     <div
-                        class="schedule-card {{ $aktif ? 'today-card' : '' }}"
+                        class="schedule-card"
                         style="--delay: {{ $index * 110 }}ms"
                     >
-
-                        @if ($aktif)
-                            <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border border-white/10 bg-white/5"></div>
-
-                            <div class="pointer-events-none absolute -bottom-20 -left-12 h-40 w-40 rounded-full bg-white/5"></div>
-                        @endif
 
                         <!-- Header Jadwal -->
                         <div class="relative z-10 mb-6 flex items-center justify-between">
 
                             <div>
-
-                                @if ($aktif)
-                                    <p class="mb-2 text-[10px] font-black tracking-[.2em] text-amber-300">
-                                        PETUGAS HARI INI
-                                    </p>
-                                @endif
-
-                                <h4 class="text-2xl font-black {{ $aktif ? 'text-white' : 'text-main' }}">
+                                <h4 class="text-2xl font-black text-main">
                                     {{ $hari }}
                                 </h4>
 
-                                <p class="mt-1 text-xs {{ $aktif ? 'text-blue-100' : 'text-muted' }}">
+                                <p class="mt-1 text-xs text-muted">
                                     {{ $petugas->count() }} petugas bertugas
                                 </p>
-
                             </div>
 
-                            @if ($aktif)
-                                <span class="rounded-full bg-amber-400 px-3 py-2 text-[10px] font-black text-blue-950 shadow-lg">
-                                    HARI INI
-                                </span>
-                            @else
-                                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-lg">
-                                    📅
-                                </span>
-                            @endif
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-lg">
+                                📅
+                            </span>
 
                         </div>
 
@@ -205,45 +288,31 @@
 
                                     <div class="flex min-w-0 items-center gap-3">
 
-                                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-black
-                                            {{ $aktif
-                                                ? 'bg-amber-400 text-blue-950'
-                                                : 'bg-blue-100 text-blue-700' }}">
+                                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-sm font-black text-blue-700">
                                             {{ $urutan + 1 }}
                                         </span>
 
-                                        <span class="truncate text-sm font-bold
-                                            {{ $aktif ? 'text-white' : 'text-main' }}">
+                                        <span class="truncate text-sm font-bold text-main">
                                             {{ $jadwal->anggota->nama }}
                                         </span>
 
                                     </div>
 
                                     @if ($jadwal->penempatan === 'Luar')
-
-                                        <span class="shrink-0 rounded-full px-3 py-2 text-[11px] font-black
-                                            {{ $aktif
-                                                ? 'bg-blue-500 text-white'
-                                                : 'bg-blue-100 text-blue-700' }}">
+                                        <span class="shrink-0 rounded-full bg-blue-100 px-3 py-2 text-[11px] font-black text-blue-700">
                                             Luar
                                         </span>
-
                                     @else
-
-                                        <span class="shrink-0 rounded-full px-3 py-2 text-[11px] font-black
-                                            {{ $aktif
-                                                ? 'bg-amber-400 text-blue-950'
-                                                : 'bg-amber-100 text-amber-700' }}">
+                                        <span class="shrink-0 rounded-full bg-amber-100 px-3 py-2 text-[11px] font-black text-amber-700">
                                             Dalam
                                         </span>
-
                                     @endif
 
                                 </div>
 
                             @empty
 
-                                <div class="rounded-xl border border-dashed border-slate-300/50 p-5 text-center">
+                                <div class="rounded-xl border border-dashed border-slate-300 p-5 text-center">
                                     <p class="text-2xl">📋</p>
                                     <p class="mt-2 text-sm font-semibold text-muted">
                                         Belum ada petugas.
