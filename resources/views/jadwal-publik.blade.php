@@ -21,12 +21,10 @@
 
     <!-- Splash Screen -->
     <div id="splash-screen">
-
         <div class="splash-decoration one"></div>
         <div class="splash-decoration two"></div>
 
         <div class="splash-content">
-
             <div class="splash-logo-wrap">
                 <h1 class="splash-title">
                     <span>P</span><span>i</span><span>k</span>
@@ -38,22 +36,18 @@
             </div>
 
             <p class="splash-subtitle">SISTEM JADWAL PIKET</p>
-
         </div>
     </div>
 
     <!-- Navbar -->
     <nav class="public-navbar relative z-20 border-b border-white/20 bg-blue-700/95 shadow-md backdrop-blur-xl">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-
             <div>
                 <h1 class="text-2xl font-black text-white">
                     PiketWoi<span class="text-amber-400">!</span>
                 </h1>
-
                 <p class="text-xs text-blue-200">Jadwal Piket</p>
             </div>
-
         </div>
     </nav>
 
@@ -63,9 +57,8 @@
 
     <main class="mx-auto max-w-6xl px-5 pb-12">
 
-        <!-- Hero -->
+        <!-- HERO -->
         <section class="mt-7">
-
             <div class="hero-panel relative overflow-hidden rounded-[28px] p-7 text-white md:p-12">
 
                 <div class="hero-orb -right-12 -top-20 h-72 w-72"></div>
@@ -106,12 +99,10 @@
                     </p>
 
                 </div>
-
             </div>
-
         </section>
 
-        <!-- Jadwal Piket -->
+        <!-- JADWAL PIKET -->
         <section class="mt-12">
 
             <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -254,7 +245,6 @@
 
                                 <div class="rounded-xl border border-dashed border-slate-300/50 p-5 text-center">
                                     <p class="text-2xl">📋</p>
-
                                     <p class="mt-2 text-sm font-semibold text-muted">
                                         Belum ada petugas.
                                     </p>
@@ -272,7 +262,7 @@
 
         </section>
 
-        <!-- Footer -->
+        <!-- FOOTER -->
         <footer class="mt-14 border-t border-slate-300/40 py-7 text-center">
 
             <p class="text-lg font-black text-blue-700">
