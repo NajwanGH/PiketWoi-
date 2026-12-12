@@ -2,97 +2,186 @@
 @extends('layouts.admin')
 
 @section('title', 'Edit Jadwal')
-@section('page-title', 'Edit Jadwal')
+@section('page-title', 'Edit Jadwal Piket')
 
 @section('content')
-<div class="max-w-2xl">
 
-    <div class="mb-6">
-        <h2 class="text-2xl font-bold">Edit Jadwal Piket</h2>
+<div class="mx-auto max-w-2xl space-y-6">
+
+    <div>
+        <h2 class="text-xl font-black text-slate-900">
+            Edit Jadwal {{ $hari }}
+        </h2>
+
         <p class="mt-1 text-sm text-slate-500">
-            Ubah anggota dan penempatan piket untuk hari {{ $hari }}.
+            Ubah anggota atau penempatan piket.
         </p>
     </div>
 
-    <div class="rounded-2xl border border-slate-200 bg-white p-6">
+    <form action="{{ route('admin.jadwal.update', $hari) }}" method="POST"
+        class="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
 
-        <form action="{{ route('admin.jadwal.update', $hari) }}" method="POST">
-            @csrf
-            @method('PUT')
+        @csrf
+        @method('PUT')
 
-            <label class="mb-2 block text-sm font-semibold">Hari</label>
+        <div>
+            <label class="mb-2 block text-sm font-bold">Hari Piket</label>
+
             <input type="text" value="{{ $hari }}" disabled
-                class="mb-6 w-full rounded-xl border border-slate-200 bg-slate-100 p-3 text-slate-500">
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-500">
+        </div>
 
-            <div class="mb-6">
-                <label class="mb-2 block text-sm font-semibold">Anggota pertama</label>
+        <div>
+            <div class="mb-3 flex items-center justify-between">
+                <label class="text-sm font-bold">Anggota Piket</label>
 
-                <select name="anggota_id[]" required
-                    class="mb-3 w-full rounded-xl border border-slate-300 p-3">
-                    <option value="">Pilih anggota</option>
-                    @foreach ($anggota as $item)
-                        <option value="{{ $item->id }}"
-                            @selected(old('anggota_id.0', $jadwal[0] ?? '') == $item->id)>
-                            {{ $item->nama }}
-                        </option>
-                    @endforeach
-                </select>
-
-                <label class="mb-2 block text-sm font-semibold">Penempatan anggota pertama</label>
-                <select name="penempatan[]" required
-                    class="w-full rounded-xl border border-slate-300 p-3">
-                    <option value="Luar"
-                        @selected(old('penempatan.0', $penempatan[0] ?? 'Luar') == 'Luar')>
-                        Luar
-                    </option>
-                    <option value="Dalam"
-                        @selected(old('penempatan.0', $penempatan[0] ?? 'Luar') == 'Dalam')>
-                        Dalam
-                    </option>
-                </select>
+                <span class="text-xs font-semibold text-slate-400" id="jumlahAnggota">
+                    {{ count(old('anggota_id', $jadwal)) }}/4 Anggota
+                </span>
             </div>
 
-            <div class="mb-6">
-                <label class="mb-2 block text-sm font-semibold">Anggota kedua</label>
+            <div id="daftarAnggota" class="space-y-3">
 
-                <select name="anggota_id[]" required
-                    class="mb-3 w-full rounded-xl border border-slate-300 p-3">
-                    <option value="">Pilih anggota</option>
-                    @foreach ($anggota as $item)
-                        <option value="{{ $item->id }}"
-                            @selected(old('anggota_id.1', $jadwal[1] ?? '') == $item->id)>
-                            {{ $item->nama }}
-                        </option>
-                    @endforeach
-                </select>
+                @php
+                    $oldAnggota = old('anggota_id', $jadwal);
+                    $oldPenempatan = old('penempatan', $penempatan);
+                @endphp
 
-                <label class="mb-2 block text-sm font-semibold">Penempatan anggota kedua</label>
-                <select name="penempatan[]" required
-                    class="w-full rounded-xl border border-slate-300 p-3">
-                    <option value="Luar"
-                        @selected(old('penempatan.1', $penempatan[1] ?? 'Dalam') == 'Luar')>
-                        Luar
-                    </option>
-                    <option value="Dalam"
-                        @selected(old('penempatan.1', $penempatan[1] ?? 'Dalam') == 'Dalam')>
-                        Dalam
-                    </option>
-                </select>
+                @foreach ($oldAnggota as $index => $id)
+                    <div class="member-row rounded-xl border border-slate-200 p-4">
+                        <div class="mb-3 flex items-center justify-between">
+                            <p class="member-title text-xs font-bold text-slate-500">
+                                Anggota {{ $index + 1 }}
+                            </p>
+
+                            @if ($index > 0)
+                                <button type="button"
+                                    class="remove-member text-xs font-bold text-red-600">
+                                    Hapus
+                                </button>
+                            @endif
+                        </div>
+
+                        <div class="grid gap-3 sm:grid-cols-2">
+                            <select name="anggota_id[]" required
+                                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+
+                                <option value="">Pilih anggota</option>
+
+                                @foreach ($anggota as $item)
+                                    <option value="{{ $item->id }}"
+                                        {{ (string) $id === (string) $item->id ? 'selected' : '' }}>
+                                        {{ $item->nama }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                            <select name="penempatan[]" required
+                                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+
+                                @foreach ($penempatanList as $tempat)
+                                    <option value="{{ $tempat }}"
+                                        {{ ($oldPenempatan[$index] ?? 'Luar') === $tempat ? 'selected' : '' }}>
+                                        {{ $tempat }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                @endforeach
+
             </div>
 
-            <div class="flex gap-3">
-                <button type="submit"
-                    class="rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">
-                    Simpan Perubahan
-                </button>
+            <button type="button" id="tambahAnggota"
+                class="mt-3 w-full rounded-xl border border-dashed border-blue-300 bg-blue-50 px-4 py-3 text-sm font-bold text-blue-700 hover:bg-blue-100">
+                + Tambah Anggota
+            </button>
 
-                <a href="{{ route('admin.jadwal.index') }}"
-                    class="rounded-xl bg-slate-100 px-5 py-3 font-semibold text-slate-600">
-                    Kembali
-                </a>
-            </div>
-        </form>
+            <p class="mt-2 text-xs text-slate-400">
+                Minimal 1 anggota dan maksimal 4 anggota per hari.
+            </p>
+        </div>
 
-    </div>
+        <div class="flex flex-col-reverse gap-3 sm:flex-row">
+            <a href="{{ route('admin.jadwal.index') }}"
+                class="rounded-xl border border-slate-300 px-5 py-3 text-center text-sm font-bold text-slate-600 hover:bg-slate-50">
+                Kembali
+            </a>
+
+            <button type="submit"
+                class="flex-1 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700">
+                Simpan Perubahan
+            </button>
+        </div>
+
+    </form>
 </div>
+
+<template id="memberTemplate">
+    <div class="member-row rounded-xl border border-slate-200 p-4">
+        <div class="mb-3 flex items-center justify-between">
+            <p class="member-title text-xs font-bold text-slate-500"></p>
+
+            <button type="button" class="remove-member text-xs font-bold text-red-600">
+                Hapus
+            </button>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+            <select name="anggota_id[]" required
+                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+                <option value="">Pilih anggota</option>
+
+                @foreach ($anggota as $item)
+                    <option value="{{ $item->id }}">{{ $item->nama }}</option>
+                @endforeach
+            </select>
+
+            <select name="penempatan[]" required
+                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+                @foreach ($penempatanList as $tempat)
+                    <option value="{{ $tempat }}">{{ $tempat }}</option>
+                @endforeach
+            </select>
+        </div>
+    </div>
+</template>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const container = document.getElementById('daftarAnggota');
+    const addButton = document.getElementById('tambahAnggota');
+    const template = document.getElementById('memberTemplate');
+    const counter = document.getElementById('jumlahAnggota');
+
+    function updateRows() {
+        const rows = container.querySelectorAll('.member-row');
+
+        rows.forEach((row, index) => {
+            row.querySelector('.member-title').textContent = 'Anggota ' + (index + 1);
+        });
+
+        counter.textContent = rows.length + '/4 Anggota';
+        addButton.disabled = rows.length >= 4;
+        addButton.classList.toggle('opacity-50', rows.length >= 4);
+    }
+
+    addButton.addEventListener('click', function () {
+        if (container.querySelectorAll('.member-row').length >= 4) return;
+
+        container.appendChild(template.content.cloneNode(true));
+        updateRows();
+    });
+
+    container.addEventListener('click', function (event) {
+        if (event.target.classList.contains('remove-member')) {
+            event.target.closest('.member-row').remove();
+            updateRows();
+        }
+    });
+
+    updateRows();
+});
+</script>
+
 @endsection

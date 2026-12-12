@@ -11,62 +11,58 @@
 
     <div class="min-h-screen md:flex">
 
-        <!-- Sidebar -->
-        <aside class="w-full bg-white border-r border-slate-200 md:w-64">
-            <div class="p-6 border-b border-slate-100">
+        <aside class="w-full border-r border-slate-200 bg-white md:w-64">
+            <div class="border-b border-slate-100 p-6">
                 <h1 class="text-2xl font-black text-blue-600">
                     PiketWoi<span class="text-amber-500">!</span>
                 </h1>
             </div>
 
-            <nav class="p-4 space-y-2">
-                <p class="px-3 py-2 text-xs font-bold text-slate-400 uppercase">
+            <nav class="space-y-2 p-4">
+                <p class="px-3 py-2 text-xs font-bold uppercase text-slate-400">
                     Menu Utama
                 </p>
 
                 <a href="{{ route('admin.dashboard') }}"
-                class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition
-                {{ request()->routeIs('admin.dashboard') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
-                    <span>📊</span> Dashboard
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition
+                    {{ request()->routeIs('admin.dashboard') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                    <span>📊</span>
+                    Dashboard
                 </a>
 
                 <a href="{{ route('admin.anggota.index') }}"
-                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition
-                   {{ request()->routeIs('admin.anggota.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
-                    <span>👥</span> Data Anggota
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition
+                    {{ request()->routeIs('admin.anggota.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                    <span>👥</span>
+                    Data Anggota
                 </a>
 
                 <a href="{{ route('admin.jadwal.index') }}"
-                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition
-                   {{ request()->routeIs('admin.jadwal.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
-                    <span>📅</span> Jadwal Piket
-                </a>
-
-                <a href="{{ route('admin.riwayat.index') }}"
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition
-                    {{ request()->routeIs('admin.riwayat.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
-                    <span>📚</span> Riwayat Jadwal
+                    {{ request()->routeIs('admin.jadwal.*', 'admin.riwayat.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                    <span>📅</span>
+                    Jadwal Piket
                 </a>
 
-                <div class="border-t border-slate-100 my-4"></div>
+                <div class="my-4 border-t border-slate-100"></div>
 
                 <a href="{{ route('jadwal-publik') }}"
-                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">
-                    <span>🌐</span> Lihat Website
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">
+                    <span>🌐</span>
+                    Lihat Website
                 </a>
 
                 <form action="{{ route('admin.logout') }}" method="POST">
-    @csrf
+                    @csrf
 
-    <button type="submit"
-        class="w-full rounded-xl bg-red-600 px-4 py-2 font-bold text-white hover:bg-red-700">
-        Logout
-    </button>
-</form>
+                    <button type="submit"
+                        class="w-full rounded-xl bg-red-600 px-4 py-2 font-bold text-white transition hover:bg-red-700">
+                        Logout
+                    </button>
+                </form>
             </nav>
         </aside>
 
-        <!-- Konten -->
         <main class="min-w-0 flex-1">
             <header class="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-5">
                 <div>
